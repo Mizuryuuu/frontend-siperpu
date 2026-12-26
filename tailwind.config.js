@@ -18,9 +18,10 @@ export default {
         peringatan: '#D97706',
       },
       fontFamily: {
-        // Judul memakai serif, isi memakai sans (font bawaan sistem, tanpa unduhan).
-        judul: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
+        // Judul & angka besar = Lexend (paling mirip wordmark logo), isi = Hanken Grotesk.
+        // Font dimuat dari Google Fonts di index.html (cadangan: font bawaan sistem).
+        judul: ['Lexend', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        sans: ['"Hanken Grotesk"', 'Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
       },
       boxShadow: {
         kartu: '0 1px 2px rgba(30, 41, 59, 0.06), 0 1px 3px rgba(30, 41, 59, 0.08)',

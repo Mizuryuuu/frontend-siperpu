@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   HeartHandshake,
   History,
+  Home,
   LayoutDashboard,
   Library,
   UserCog,
@@ -25,7 +26,8 @@ import {
  */
 export const MENU = {
   anggota: [
-    { path: '', label: 'Katalog & Cari Buku', ikon: BookOpen, selesai: true },
+    { path: '', label: 'Beranda Utama', ikon: Home, selesai: true },
+    { path: 'katalog', label: 'Jelajah & Cari Buku', ikon: BookOpen, selesai: true },
     {
       path: 'pinjaman',
       label: 'Pinjaman Saya',
@@ -69,7 +71,7 @@ export const MENU = {
       path: 'notifikasi',
       label: 'Notifikasi',
       ikon: Bell,
-      selesai: false,
+      selesai: true,
       srs: 'Tambahan (tidak ada di SRS)',
       deskripsi:
         'Notifikasi di dalam aplikasi: pengajuan disetujui/ditolak, buku reservasi siap diambil, dan pengingat jatuh tempo.',

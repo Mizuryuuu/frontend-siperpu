@@ -76,7 +76,7 @@ export default function PinjamanSaya() {
             {riwayat ? 'Belum ada pinjaman yang selesai.' : 'Anda tidak punya pengajuan atau pinjaman yang sedang berjalan.'}
           </p>
           {!riwayat && (
-            <Link to="/anggota" className="tombol-primer mt-4">
+            <Link to="/anggota/katalog" className="tombol-primer mt-4">
               Cari buku di katalog
             </Link>
           )}

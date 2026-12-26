@@ -1,6 +1,8 @@
-import { BookOpen, LogIn } from 'lucide-react'
+import { LogIn } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import logoNavy from '../assets/logo-navy.png'
+import logoPutih from '../assets/logo-putih.png'
 import PesanError from '../components/PesanError.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { bacaError } from '../lib/api.js'
@@ -33,32 +35,30 @@ export default function Login() {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Panel kiri: identitas aplikasi */}
-      <div className="hidden flex-col justify-between bg-gelap p-12 text-white lg:flex">
-        <div className="flex items-center gap-3">
-          <span className="h-9 w-1.5 rounded bg-primer" aria-hidden="true" />
-          <div>
-            <p className="font-judul text-xl font-bold leading-none">SIPERPU</p>
-            <p className="mt-1 text-[11px] uppercase tracking-widest text-slate-300">Sistem Informasi Perpustakaan</p>
-          </div>
-        </div>
-        <div>
-          <BookOpen className="h-10 w-10 text-primer" aria-hidden="true" />
-          <p className="mt-6 font-judul text-4xl font-bold leading-tight">
+    <div className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
+      {/* Panel kiri: logo + satu kalimat. Cahaya biru/kuning tipis mengambil warna logo. */}
+      <div
+        className="hidden flex-col bg-gelap p-16 lg:flex"
+        style={{
+          backgroundImage:
+            'radial-gradient(70% 55% at 90% 0%, rgba(33,112,228,0.32), transparent 65%), radial-gradient(50% 40% at 0% 100%, rgba(232,166,60,0.10), transparent 70%)',
+        }}
+      >
+        {/* Logo dan kalimat satu kelompok, di tengah tinggi panel, sejajar dengan form di kanan */}
+        <div className="my-auto">
+          <img src={logoPutih} alt="SIPERPU" className="h-28 w-auto" />
+          <p className="mt-8 max-w-xs font-judul text-xl font-light leading-relaxed text-white/80">
             Cari buku, pinjam, dan pantau pinjaman Anda dari satu tempat.
           </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-            Katalog koleksi, peminjaman, reservasi, sumbangan buku, dan denda perpustakaan umum dalam satu sistem.
-          </p>
         </div>
-        <p className="text-xs text-slate-400">Tugas Besar Pemrograman Web &bull; Kelompok 8</p>
       </div>
 
       {/* Panel kanan: form login */}
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm">
-          <h1 className="text-3xl font-bold">Masuk</h1>
+          {/* Layar kecil tidak punya panel kiri, jadi logo tampil di sini */}
+          <img src={logoNavy} alt="SIPERPU" className="mb-8 h-20 w-auto lg:hidden" />
+          <h1 className="text-2xl font-semibold">Masuk</h1>
           <p className="mt-1 text-sm text-slate-600">Gunakan email atau username akun Anda.</p>
 
           <form onSubmit={kirim} className="mt-8 space-y-4" noValidate>
@@ -108,19 +108,6 @@ export default function Login() {
               Daftar sebagai anggota
             </Link>
           </p>
-
-          {/* Bantuan saat pengembangan. Hapus blok ini sebelum aplikasi dipakai sungguhan. */}
-          {import.meta.env.DEV && (
-            <div className="mt-8 rounded-lg bg-panel p-4 text-xs text-slate-600">
-              <p className="font-semibold text-gelap">Akun contoh (dari seeder)</p>
-              <p className="mt-1">
-                Username: <code>anggota</code>, <code>petugas</code>, atau <code>kepala</code>
-              </p>
-              <p>
-                Kata sandi: <code>password</code>
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </div>

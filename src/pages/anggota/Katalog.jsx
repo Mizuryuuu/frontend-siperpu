@@ -6,7 +6,6 @@ import Memuat from '../../components/Memuat.jsx'
 import PesanError from '../../components/PesanError.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import api, { bacaError } from '../../lib/api.js'
-import { rupiah } from '../../lib/format.js'
 import DialogBuku from '../petugas/buku/DialogBuku.jsx'
 
 /**
@@ -27,15 +26,13 @@ export default function Katalog() {
 
   const [daftarKategori, setDaftarKategori] = useState([])
   const [hasil, setHasil] = useState(null)
-  const [ringkasan, setRingkasan] = useState(null)
   const [memuat, setMemuat] = useState(true)
   const [error, setError] = useState('')
 
   // Data yang cukup diambil sekali.
   useEffect(() => {
     api.get('/buku/kategori').then((res) => setDaftarKategori(res.data)).catch(() => {})
-    if (anggota) api.get('/anggota/ringkasan').then((res) => setRingkasan(res.data)).catch(() => {})
-  }, [anggota])
+  }, [])
 
   // Tunggu 350 ms setelah pengguna berhenti mengetik sebelum mencari.
   useEffect(() => {
@@ -69,32 +66,10 @@ export default function Katalog() {
   return (
     <div className="space-y-6">
       {anggota ? (
-        <section className="rounded-2xl bg-gelap p-6 text-white lg:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <span className="lencana bg-green-400/20 text-green-300">
-                {ringkasan?.status_anggota === 'tidak_aktif' ? 'Tidak aktif' : 'Anggota aktif'}
-              </span>
-              <h1 className="mt-3 text-3xl font-bold text-white">Selamat datang, {pengguna.nama}</h1>
-              <p className="mt-1 text-sm text-slate-300">
-                Nomor anggota {pengguna.anggota?.no_anggota ?? '-'}
-                {ringkasan && ` • Lama pinjam ${ringkasan.lama_pinjam_hari} hari`}
-              </p>
-            </div>
-            <dl className="grid grid-cols-3 gap-3 text-center">
-              {[
-                ['Sedang dipinjam', ringkasan?.sedang_dipinjam ?? '-'],
-                ['Kuota terpakai', ringkasan ? `${ringkasan.kuota_terpakai}/${ringkasan.kuota_pinjam}` : '-'],
-                ['Denda tertunggak', ringkasan ? rupiah(ringkasan.denda_tertunggak) : '-'],
-              ].map(([label, nilai]) => (
-                <div key={label} className="rounded-xl bg-white/10 px-4 py-3">
-                  <dd className="font-judul text-2xl font-bold">{nilai}</dd>
-                  <dt className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-slate-300">{label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        <div>
+          <h1 className="text-2xl font-bold">Jelajah &amp; Cari Buku</h1>
+          <p className="mt-1 text-sm text-slate-600">Cari berdasarkan judul, pengarang, kategori, atau ISBN.</p>
+        </div>
       ) : (
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>

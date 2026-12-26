@@ -62,7 +62,7 @@ export default function DetailBuku() {
     }
   }
 
-  const kembali = pengguna.role === 'anggota' ? '/anggota' : '/petugas/buku'
+  const kembali = pengguna.role === 'anggota' ? '/anggota/katalog' : '/petugas/buku'
 
   const selesaiKelola = async (pesan) => {
     setDialog(null)

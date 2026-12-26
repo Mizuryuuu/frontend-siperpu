@@ -53,7 +53,7 @@ export default function ReservasiSaya() {
         <div className="kartu p-8 text-center">
           <ClipboardCheck className="mx-auto h-8 w-8 text-slate-400" aria-hidden="true" />
           <p className="mt-3 text-sm text-slate-600">Anda belum punya reservasi.</p>
-          <Link to="/anggota" className="tombol-primer mt-4">
+          <Link to="/anggota/katalog" className="tombol-primer mt-4">
             Cari buku di katalog
           </Link>
         </div>

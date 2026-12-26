@@ -21,6 +21,8 @@ import PengajuanPinjam from './pages/petugas/PengajuanPinjam.jsx'
 import Reservasi from './pages/petugas/Reservasi.jsx'
 import Sirkulasi from './pages/petugas/Sirkulasi.jsx'
 import SumbanganPetugas from './pages/petugas/Sumbangan.jsx'
+import BerandaAnggota from './pages/anggota/Beranda.jsx'
+import Notifikasi from './pages/anggota/Notifikasi.jsx'
 
 // Halaman awal: arahkan ke halaman utama sesuai role, atau ke login.
 function Beranda() {
@@ -53,12 +55,14 @@ export default function App() {
 
       {/* ---------- Anggota ---------- */}
       <Route path="/anggota" element={area('anggota')}>
-        <Route index element={<Katalog />} />
+        <Route index element={<BerandaAnggota />} />
+        <Route path="katalog" element={<Katalog />} />
         <Route path="buku/:id" element={<DetailBuku />} />
         <Route path="pinjaman" element={<PinjamanSaya />} />
         <Route path="reservasi" element={<ReservasiSaya />} />
         <Route path="riwayat" element={<RiwayatDenda />} />
         <Route path="sumbangan" element={<SumbanganAnggota />} />
+        <Route path="notifikasi" element={<Notifikasi />} />
         {ruteBelumDikerjakan('anggota')}
       </Route>
 
