@@ -1,7 +1,7 @@
 import { LogOut, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import logoNavy from '../assets/logo-navy.png'
+import logoMendatar from '../assets/logo-navy-mendatar.png'
 import { useAuth } from '../context/AuthContext.jsx'
 import { NAMA_ROLE } from '../lib/format.js'
 import Dialog from './Dialog.jsx'
@@ -20,7 +20,6 @@ export default function LayoutAplikasi() {
   const [sedangKeluar, setSedangKeluar] = useState(false)
 
   const daftarMenu = MENU[pengguna.role] ?? []
-  const nomorInduk = pengguna.anggota?.no_anggota ?? pengguna.petugas?.nip ?? pengguna.kepala?.nip
 
   // Judul header mengikuti halaman yang dibuka, mis. "Beranda Utama Anggota".
   const dasar = `/${pengguna.role}`
@@ -51,7 +50,7 @@ export default function LayoutAplikasi() {
       >
         <div className="flex h-16 items-center border-b border-slate-100 px-5">
           <Link to={`/${pengguna.role}`} aria-label="SIPERPU, ke halaman utama" className="flex">
-            <img src={logoNavy} alt="SIPERPU" className="h-14 w-auto" />
+            <img src={logoMendatar} alt="SIPERPU" className="h-11 w-auto" />
           </Link>
         </div>
 
@@ -107,7 +106,6 @@ export default function LayoutAplikasi() {
               <p className="text-sm font-semibold text-gelap">{pengguna.nama}</p>
               <p className="text-xs text-slate-500">
                 {NAMA_ROLE[pengguna.role]}
-                {nomorInduk ? ` • ${nomorInduk}` : ''}
               </p>
             </div>
             <span
