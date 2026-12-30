@@ -140,7 +140,7 @@ export const MENU = {
       path: 'anggota',
       label: 'Manajemen Anggota',
       ikon: Users,
-      selesai: false,
+      selesai: true,
       srs: 'Proses 3 (Kelola Anggota)',
       deskripsi: 'Tambah, ubah, cari, dan nonaktifkan anggota, serta melihat riwayat peminjaman tiap anggota.',
       endpoint: ['GET /petugas/anggota', 'POST /petugas/anggota', 'PUT /petugas/anggota/{id}'],
@@ -159,7 +159,7 @@ export const MENU = {
       path: 'laporan',
       label: 'Laporan',
       ikon: BarChart3,
-      selesai: false,
+      selesai: true,
       srs: 'Proses 12 (Membuat Laporan)',
       deskripsi:
         'Membuat laporan per periode (buku, anggota, peminjaman, denda) yang tersimpan dan bisa dibaca Kepala Perpustakaan.',
