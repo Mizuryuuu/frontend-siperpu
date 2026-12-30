@@ -17,6 +17,8 @@ import SumbanganAnggota from './pages/anggota/Sumbangan.jsx'
 import DashboardKepala from './pages/kepala/Dashboard.jsx'
 import DashboardPetugas from './pages/petugas/Dashboard.jsx'
 import Denda from './pages/petugas/Denda.jsx'
+import Anggota from './pages/petugas/Anggota.jsx'
+import Laporan from './pages/petugas/Laporan.jsx'
 import PengajuanPinjam from './pages/petugas/PengajuanPinjam.jsx'
 import Reservasi from './pages/petugas/Reservasi.jsx'
 import Sirkulasi from './pages/petugas/Sirkulasi.jsx'
@@ -76,6 +78,8 @@ export default function App() {
         <Route path="reservasi" element={<Reservasi />} />
         <Route path="sumbangan" element={<SumbanganPetugas />} />
         <Route path="denda" element={<Denda />} />
+        <Route path="anggota" element={<Anggota />} />
+        <Route path="laporan" element={<Laporan />} />
         {ruteBelumDikerjakan('petugas')}
       </Route>
 
