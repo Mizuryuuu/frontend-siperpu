@@ -14,6 +14,8 @@ import PinjamanSaya from './pages/anggota/PinjamanSaya.jsx'
 import ReservasiSaya from './pages/anggota/ReservasiSaya.jsx'
 import RiwayatDenda from './pages/anggota/RiwayatDenda.jsx'
 import SumbanganAnggota from './pages/anggota/Sumbangan.jsx'
+import LaporanKepala from './pages/kepala/Laporan.jsx'
+import KelolaPetugas from './pages/kepala/Petugas.jsx'
 import DashboardKepala from './pages/kepala/Dashboard.jsx'
 import DashboardPetugas from './pages/petugas/Dashboard.jsx'
 import Denda from './pages/petugas/Denda.jsx'
@@ -86,6 +88,8 @@ export default function App() {
       {/* ---------- Kepala Perpustakaan ---------- */}
       <Route path="/kepala" element={area('kepala')}>
         <Route index element={<DashboardKepala />} />
+        <Route path="laporan" element={<LaporanKepala />} />
+        <Route path="petugas" element={<KelolaPetugas />} />
         {ruteBelumDikerjakan('kepala')}
       </Route>
 
